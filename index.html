@@ -1,345 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tian Le | 个人网站</title>
-    <meta
-      name="description"
-      content="Tian Le 的个人网站，展示个人简介、研究方向、项目和联系方式。"
-    />
-    <link rel="stylesheet" href="styles.css?v=20260603notesvisible" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tian Le · 创意开发与游戏技术</title>
+  <meta name="description" content="Tian Le 的个人作品集与技术笔记，分享创意前端、游戏开发、实时渲染和 AI 辅助工作流。">
+  <link rel="icon" href="assets/tl.svg">
+  <link rel="stylesheet" href="styles.css?v=20261221">
+  <noscript>
     <style>
-      .notes-section .note-article {
-        display: block;
-        opacity: 1;
-        filter: none;
-        transform: none;
+      #extra[hidden] { display: contents }
+      #theme, #menu, #more, #collapse, #copy, .art-controls { display: none }
+      @media (max-width: 700px) {
+        :root { --bar: 126px }
+        .bar .wrap { height: 64px }
+        .bar { margin-bottom: 62px }
+        #nav { display: flex }
       }
     </style>
-  </head>
-  <body>
-    <div class="entry-gate" data-entry-gate>
-      <button class="entry-hold" type="button" data-entry-hold aria-label="长按进入网站">
-        <span class="entry-burst" aria-hidden="true"></span>
-        <span class="entry-hold-orbit" aria-hidden="true"><span></span></span>
-        <span class="entry-hold-orbit" aria-hidden="true"><span></span></span>
-        <span class="entry-hold-orbit" aria-hidden="true"><span></span></span>
-        <span class="entry-hold-orbit" aria-hidden="true"><span></span></span>
-        <span class="entry-hold-orbit" aria-hidden="true"><span></span></span>
-        <span class="entry-hold-orbit" aria-hidden="true"><span></span></span>
-        <span class="entry-hold-orbit" aria-hidden="true"><span></span></span>
-        <span class="entry-hold-orbit" aria-hidden="true"><span></span></span>
-        <span class="entry-hold-core" aria-hidden="true">
-          <svg class="entry-hold-meter" viewBox="0 0 120 120" focusable="false">
-            <circle class="entry-hold-track" cx="60" cy="60" r="50"></circle>
-            <circle class="entry-hold-progress" cx="60" cy="60" r="50"></circle>
-          </svg>
-          <span class="entry-hold-dot"></span>
-        </span>
-        <span class="entry-hold-text">Hold to enter</span>
-      </button>
-    </div>
-    <svg class="filter-defs" aria-hidden="true" focusable="false">
-      <filter id="cursor-warp-filter">
-        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.04" numOctaves="2" seed="8">
-          <animate attributeName="baseFrequency" dur="4.2s" values="0.014 0.032;0.024 0.048;0.014 0.032" repeatCount="indefinite" />
-        </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" scale="12" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-      <filter id="cloth-warp-filter" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.022" numOctaves="3" seed="42" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </svg>
-    <canvas class="shader-field" aria-hidden="true"></canvas>
-    <canvas class="cursor-flow" aria-hidden="true"></canvas>
-    <div class="grain-overlay" aria-hidden="true"></div>
-    <div class="ambient-orbs" aria-hidden="true">
-      <span class="orb orb-1"></span>
-      <span class="orb orb-2"></span>
-      <span class="orb orb-3"></span>
-      <span class="orb orb-4"></span>
-    </div>
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <div class="fps-meter" aria-hidden="true">-- fps</div>
-    <div class="cursor-ring" aria-hidden="true">
-      <span class="cursor-distortion"></span>
-      <span class="cursor-dot"></span>
-      <span class="cursor-outline"></span>
-    </div>
-    <div class="cursor-light" aria-hidden="true"></div>
-    <div class="section-orbit" aria-hidden="true">
-      <span data-orbit-dot="home"></span>
-      <span data-orbit-dot="about"></span>
-      <span data-orbit-dot="work"></span>
-      <span data-orbit-dot="notes"></span>
-      <span data-orbit-dot="contact"></span>
-    </div>
-    <div class="side-type side-type-left" aria-hidden="true">PERSONAL INDEX / 2026</div>
-    <div class="side-type side-type-right" aria-hidden="true">DESIGN / CODE / NOTES</div>
-    <aside class="time-control" aria-label="主题时间控制">
-      <label for="theme-hour">主题时间</label>
-      <input id="theme-hour" type="range" min="0" max="23.983333" step="0.016667" autocomplete="off" />
-      <output for="theme-hour" data-theme-time>--:00</output>
-    </aside>
+  </noscript>
+  <script defer src="script.js?v=20261221"></script>
+</head>
+<body id="home">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
 
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="返回首页">Tian Le</a>
-      <nav class="nav" aria-label="主导航">
-        <a href="#about">关于</a>
-        <a href="#work">项目</a>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.99 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.1 2.91.71.77 1.14 1.75 1.14 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/>
+    </symbol>
+  </svg>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#home"><img src="assets/tl.svg" width="38" height="30" alt="">Tian Le</a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#work">作品</a>
         <a href="#notes">笔记</a>
+        <a href="#about">关于</a>
         <a href="#contact">联系</a>
       </nav>
-    </header>
-
-    <main id="home">
-      <section class="hero" data-section="home">
-        <div class="hero-copy" data-reveal data-reveal-side="left">
-          <p class="eyebrow">个人网站</p>
-          <h1 class="hero-title">
-            <span class="title-kicker">你好，我是</span>
-            <span class="glitch-title title-name" data-text="TIAN LE">TIAN LE</span>
-          </h1>
-          <p class="lead">
-            记录创意前端、游戏技术研究、Shader / PIX 分析，以及 AI 辅助工作流实践。
-          </p>
-          <p class="lead-note">Creative front-end / game tech research / AI-assisted production notes.</p>
-          <div class="actions">
-            <a class="button primary" href="#work" data-magnetic>查看项目</a>
-            <a class="button secondary" href="#notes" data-magnetic>最新笔记</a>
-          </div>
-        </div>
-        <div class="portrait" data-tilt data-reveal data-reveal-side="right" aria-label="Tian Le 的个人头像">
-          <img
-            src="assets/avatar.jpg"
-            alt="Tian Le 的个人头像"
-          />
-        </div>
-        <div class="hero-ai-note" aria-hidden="true">
-          <span>这个人有点 AI</span>
-        </div>
-        <aside class="hero-meta" aria-label="Personal site metadata">
-          <span>Creative front-end</span>
-          <span>Unreal / PIX notes</span>
-          <span>VR validation demos</span>
-        </aside>
-      </section>
-
-      <div class="type-strip type-strip-marquee" aria-hidden="true">
-        <div class="type-strip-track">
-          <span>CREATIVE WEB</span>
-          <span>PERSONAL ARCHIVE</span>
-          <span>INTERFACE NOTES</span>
-          <span>RESEARCH LOG</span>
-          <span>CREATIVE WEB</span>
-          <span>PERSONAL ARCHIVE</span>
-          <span>INTERFACE NOTES</span>
-          <span>RESEARCH LOG</span>
+      <div class="tools">
+        <a href="https://github.com/TianleYEYE" target="_blank" rel="noreferrer" aria-label="GitHub"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <button id="theme" aria-label="切换到浅色模式"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <p class="kicker">Creative Developer</p>
+        <h1>Tian Le<span>.</span></h1>
+        <p class="lead">专注于创意前端、游戏技术与实时渲染。<br>在这里，分享我的作品与技术探索。</p>
+        <div class="actions">
+          <a class="primary" href="#work">查看作品 <svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <a href="#notes"><svg class="icon book" aria-hidden="true"><use href="#i-book"/></svg> 技术笔记</a>
         </div>
       </div>
-
-      <section id="about" class="section" data-section="about">
-        <div class="section-heading" data-reveal data-reveal-side="left">
-          <p class="eyebrow">About</p>
-          <p class="section-note">Focused on visual interfaces, game-tech experiments, and readable technical logs.</p>
-          <h2>关于我</h2>
-        </div>
-        <div class="about-grid" data-reveal data-reveal-side="right">
-          <ul class="quick-facts" aria-label="个人方向">
-            <li>创意前端界面</li>
-            <li>游戏技术研究</li>
-            <li>AI 辅助工作流</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="work" class="section" data-section="work">
-        <div class="section-heading" data-reveal data-reveal-side="right">
-          <p class="eyebrow">Work</p>
-          <p class="section-note">Projects and research logs arranged for quick scanning before deep reading.</p>
-          <h2>项目与记录</h2>
-        </div>
-        <div class="project-grid">
-          <article class="project-card" data-tilt data-reveal data-reveal-side="left">
-            <h3>
-              <a
-                href="https://space.bilibili.com/436533503?spm_id_from=333.1007.0.0"
-                target="_blank"
-                rel="noreferrer"
-                data-magnetic
-              >
-                个人网站系统
-              </a>
-            </h3>
-            <p>以 GitHub Pages 托管的个人索引，整合视觉实验、项目展示、技术笔记和联系入口。</p>
-            <span>Website / UI</span>
-          </article>
-        <article class="project-card" data-tilt data-reveal data-reveal-side="left">
-          <h3><a href="https://www.bilibili.com/video/BV1uvH46SEZz/" target="_blank" rel="noreferrer" data-magnetic>FF7 Re AI 逆向复刻</a></h3>
-          <p>基于 UE5 与 AI 自动化还原画面，对比机位、姿态与灯光。点击观看演示。</p>
-          <span>Unreal / AI</span>
-        </article>
-          <article class="project-card" data-tilt data-reveal data-reveal-side="right">
-            <h3><a href="#notes" data-magnetic>FF7R 技术日志</a></h3>
-            <p>记录 UE4SS 配置、资产导出、PIX drawcall 分析到材质还原的排障过程。</p>
-            <span>Unreal / PIX</span>
-          </article>
-          <article class="project-card project-card-expandable" data-tilt data-reveal data-reveal-side="right">
-            <h3><a href="#vr-validation" data-magnetic>VR 验证视频</a></h3>
-            <p>集中展示 VR 验证、硬件交互、游戏展示、视觉作品集预览和交互原型录屏。</p>
-            <span>Showcase</span>
-          </article>
-        </div>
-
-        <div id="vr-validation" class="showcase">
-          <div class="showcase-heading">
-            <p class="eyebrow">Showcase</p>
-            <h3>作品视频</h3>
-            <p>用于展示可播放的作品预览、验证录屏和后续项目演示。</p>
-          </div>
-
-          <div class="showcase-list">
-            <div class="showcase-item">
-              <div class="showcase-copy">
-                <span class="showcase-number">01</span>
-                <h4>Interactive Prototype</h4>
-                <p>交互原型作品录屏，用于展示界面流程、操作反馈和原型演示状态。</p>
-              </div>
-              <div class="showcase-media">
-                <video controls autoplay muted loop playsinline preload="metadata" aria-label="交互原型作品视频">
-                  <source src="assets/portfolio/interactive-prototype.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-
-            <div class="showcase-item">
-              <div class="showcase-copy">
-                <span class="showcase-number">02</span>
-                <h4>VR Validation</h4>
-                <p>VR 场景验证录屏，用于观察空间尺度、交互反馈和运行效果。</p>
-              </div>
-              <div class="showcase-media">
-                <video controls autoplay muted loop playsinline preload="metadata" aria-label="VR 验证作品视频">
-                  <source src="assets/portfolio/vr-validation.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-
-            <div class="showcase-item">
-              <div class="showcase-copy">
-                <span class="showcase-number">03</span>
-                <h4>Audio Visual Hardware</h4>
-                <p>音频可视化交互与硬件交互，用于展示声音输入、视觉反馈和实体控制之间的联动。</p>
-              </div>
-              <div class="showcase-media">
-                <video controls autoplay muted loop playsinline preload="metadata" aria-label="音频可视化交互与硬件交互作品视频">
-                  <source src="assets/portfolio/hardware-interaction.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-
-            <div class="showcase-item">
-              <div class="showcase-copy">
-                <span class="showcase-number">04</span>
-                <h4>Game Showcase</h4>
-                <p>游戏展示视频，用于呈现玩法场景、角色反馈和交互节奏。</p>
-              </div>
-              <div class="showcase-media">
-                <video controls autoplay muted loop playsinline preload="metadata" aria-label="游戏展示作品视频">
-                  <source src="assets/portfolio/game-showcase.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-
-            <div class="showcase-item">
-              <div class="showcase-copy">
-                <span class="showcase-number">05</span>
-                <h4>Portfolio Preview</h4>
-                <p>视觉作品集动态预览，用于展示当前界面实验与作品包装方向。</p>
-              </div>
-              <div class="showcase-media">
-                <video controls autoplay muted loop playsinline preload="metadata" aria-label="Portfolio preview video">
-                  <source src="assets/portfolio/portfolio.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-          <div class="showcase-item">
-            <div class="showcase-copy">
-              <span class="showcase-number">06</span>
-              <h4>FF7 Re AI 逆向复刻</h4>
-              <p>基于 UE5 与 AI 自动化还原画面，对比机位、姿态与灯光。</p>
-            </div>
-            <div class="showcase-media">
-              <video controls autoplay muted loop playsinline preload="metadata" aria-label="FF7 Re AI 逆向复刻完整视频">
-                <source src="assets/portfolio/ff7-rendering-comparison.mp4" type="video/mp4" />
-              </video>
-            </div>
-          </div>
-        <div class="showcase-item">
-          <div class="showcase-copy">
-            <span class="showcase-number">07</span>
-            <h4>篮球 3D 赛事回放</h4>
-            <p>多视角展示篮球赛事回放与观察机位。</p>
-          </div>
-          <div class="showcase-media">
-            <video controls playsinline preload="metadata" aria-label="篮球3D赛事回放演示">
-              <source src="assets/portfolio/basketball-replay.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-        <div class="showcase-item">
-          <div class="showcase-copy">
-            <span class="showcase-number">08</span>
-            <h4>网球 3D 赛事回放</h4>
-            <p>多视角展示网球场景与赛事回放。</p>
-          </div>
-          <div class="showcase-media">
-            <video controls playsinline preload="metadata" aria-label="网球3D赛事回放演示">
-              <source src="assets/portfolio/tennis-replay-web.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="type-strip type-strip-alt type-strip-marquee" aria-hidden="true">
-        <div class="type-strip-track">
-          <span>BUILD</span>
-          <span>STUDY</span>
-          <span>WRITE</span>
-          <span>REFINE</span>
-          <span>BUILD</span>
-          <span>STUDY</span>
-          <span>WRITE</span>
-          <span>REFINE</span>
+      <div class="art" role="group" aria-label="生成艺术作品">
+        <img id="flux" src="assets/preview/flux-0.webp" srcset="assets/preview/flux-small.webp 720w, assets/preview/flux-medium.webp 1080w, assets/preview/flux-0.webp 1440w" sizes="(max-width: 700px) min(89vw, 415px), (max-width: 1000px) 51vw, min(48vw, 684px)" width="1440" height="1180" fetchpriority="high" alt="橙色光纤交织的曲面">
+        <div class="art-controls">
+          <button aria-label="上一幅" data-step="-1"><svg class="icon back" aria-hidden="true"><use href="#i-back"/></svg></button>
+          <span aria-live="polite"><b>01</b> / 03</span>
+          <button aria-label="下一幅" data-step="1"><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
-
-      <section id="notes" class="section notes-section" data-section="notes">
-        <div class="section-heading">
-          <p class="eyebrow">Notes</p>
-          <p class="section-note">A reading room for technical logs, reverse engineering experiments, and AI-assisted workflows.</p>
-          <h2>笔记展示区</h2>
-          <div class="notes-heading-actions">
-            <button class="notes-toggle" type="button" data-notes-toggle aria-expanded="true" aria-controls="ai-reverse-workflow">
-              <span class="notes-toggle-icon" aria-hidden="true">−</span>
-              <span data-notes-toggle-label>收起笔记</span>
-            </button>
+    </section>
+    <section id="work" class="block">
+      <div class="heading">
+        <h2>精选作品<small>Selected Work</small></h2>
+        <button id="more" aria-expanded="false" aria-controls="extra"><span>全部作品 (8)</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="gallery">
+        <a class="project" id="ff7-rendering-comparison" href="assets/portfolio/ff7-rendering-comparison.mp4" data-description="基于 UE5 与 AI 还原画面，对比机位、姿态与灯光。">
+          <div class="cover">
+            <img src="assets/preview/ff7-rendering-comparison.webp" alt="" width="816" height="459" loading="lazy" decoding="async">
+            <span class="play" aria-hidden="true"></span><span class="time">06:09</span>
           </div>
+          <h3>FF7 Re AI 逆向复刻 <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></h3>
+          <p>Unreal Engine 5 / AI</p>
+        </a>
+        <a class="project" id="basketball-replay" href="assets/portfolio/basketball-replay.mp4" data-description="从不同机位回看篮球比赛，观察球员跑位与攻防转换。">
+          <div class="cover">
+            <img src="assets/preview/basketball-replay.webp" alt="" width="816" height="459" loading="lazy" decoding="async">
+            <span class="play" aria-hidden="true"></span><span class="time">05:00</span>
+          </div>
+          <h3>篮球 3D 赛事回放 <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></h3>
+          <p>3D / Sports Replay</p>
+        </a>
+        <a class="project" id="vr-validation" href="assets/portfolio/vr-validation.mp4" data-description="通过虚拟驾驶舱与实车交互，验证空间尺度与操作反馈。">
+          <div class="cover">
+            <img src="assets/preview/vr-validation.webp" alt="" width="816" height="459" loading="lazy" decoding="async">
+            <span class="play" aria-hidden="true"></span><span class="time">01:18</span>
+          </div>
+          <h3>VR 汽车评审系统 <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></h3>
+          <p>VR / Interaction</p>
+        </a>
+        <div id="extra" hidden>
+          <a class="project" id="tennis-replay-web" href="assets/portfolio/tennis-replay-web.mp4" data-description="切换观察角度，回看网球场上的移动与击球。">
+            <div class="cover">
+              <img src="assets/preview/tennis-replay-web.webp" alt="" width="816" height="459" loading="lazy" decoding="async">
+              <span class="play" aria-hidden="true"></span><span class="time">05:00</span>
+            </div>
+            <h3>网球 3D 赛事回放 <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></h3>
+            <p>3D / Sports Replay</p>
+          </a>
+          <a class="project" id="portfolio" href="assets/portfolio/portfolio.mp4" data-description="从角色渲染到场景材质，回顾视觉实验与制作过程。">
+            <div class="cover">
+              <img src="assets/preview/portfolio.webp" alt="" width="816" height="459" loading="lazy" decoding="async">
+              <span class="play" aria-hidden="true"></span><span class="time">03:31</span>
+            </div>
+            <h3>视觉作品集 <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></h3>
+            <p>Visual Design</p>
+          </a>
+          <a class="project" id="interactive-prototype" href="assets/portfolio/interactive-prototype.mp4" data-description="从模拟操作到实机演示，展示界面流程和交互反馈。">
+            <div class="cover">
+              <img src="assets/preview/interactive-prototype.webp" alt="" width="816" height="459" loading="lazy" decoding="async">
+              <span class="play" aria-hidden="true"></span><span class="time">01:15</span>
+            </div>
+            <h3>交互原型 <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></h3>
+            <p>UI / Prototype</p>
+          </a>
+          <a class="project" id="game-showcase" href="assets/portfolio/game-showcase.mp4" data-description="展示卡牌玩法、界面反馈与游戏节奏。">
+            <div class="cover">
+              <img src="assets/preview/game-showcase.webp" alt="" width="816" height="459" loading="lazy" decoding="async">
+              <span class="play" aria-hidden="true"></span><span class="time">00:53</span>
+            </div>
+            <h3>游戏玩法展示 <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></h3>
+            <p>Game Design</p>
+          </a>
+          <a class="project" id="hardware-interaction" href="assets/portfolio/hardware-interaction.mp4" data-description="观察声音输入、视觉反馈与实体控制之间的联动。">
+            <div class="cover">
+              <img src="assets/preview/hardware-interaction.webp" alt="" width="816" height="459" loading="lazy" decoding="async">
+              <span class="play" aria-hidden="true"></span><span class="time">00:15</span>
+            </div>
+            <h3>音频可视化与硬件交互 <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></h3>
+            <p>Creative Coding</p>
+          </a>
         </div>
-
-        <div class="notes-layout">
-          <aside class="notes-index" aria-label="笔记主题">
-            <p class="notes-index-label">当前主题</p>
-            <a class="notes-theme-card" href="#ai-reverse-workflow" data-magnetic>
-              <span>AI辅助逆向工作流学习</span>
-              <small>Chapter 01-03 / UE4SS + PIX Shader</small>
-            </a>
-          </aside>
-
+      </div>
+    </section>
+    <dialog id="player" aria-labelledby="video-title">
+      <div class="player-header">
+        <h3 id="video-title"></h3>
+        <button aria-label="关闭视频" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <video controls playsinline preload="none"></video>
+      <div class="player-footer">
+        <p></p>
+        <a href="https://www.bilibili.com/video/BV1uvH46SEZz/" target="_blank" rel="noreferrer">Bilibili <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </dialog>
+    <section id="notes" class="block">
+      <div class="heading">
+        <h2>技术笔记<small>Notes</small></h2>
+        <button id="collapse" aria-controls="ai-reverse-workflow" aria-expanded="false">展开全文</button>
+      </div>
+      <div class="chapters">
+        <a href="#shader-computation-material-fix"><small>03</small><strong>PIX BasePass 计算方案落地与材质编译修复</strong><span>PIX / Shader</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#drawcall-material-landing"><small>02</small><strong>从 Drawcall 到 Unreal 材质球的还原实验</strong><span>AI / Unreal</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#ai-reverse-workflow"><small>01</small><strong>FF7 Remake Intergrade 资产提取与环境搭建</strong><span>UE4SS / FModel</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
           <article id="ai-reverse-workflow" class="note-article">
             <header class="note-header">
               <p class="eyebrow">Chapter 01</p>
@@ -355,7 +186,7 @@
               <p>
                 这次从 <code>PIX_Shader_Computation_Reference.md</code> 的 BasePass / GBuffer 计算拆解出发，把法线强度、金属度、Final Albedo 和 Debug View 先落到 <code>M_Cloud_Dream_PIX_Standard</code> 与 <code>M_Cloud_Dream_PIX_Masked</code> 两个父材质，再根据编译日志修正 sampler 类型和 DreamShader 条件分支。
               </p>
-              <a href="#shader-computation-material-fix" data-magnetic>查看本次更新</a>
+              <a href="#shader-computation-material-fix">查看本次更新</a>
             </section>
 
             <section class="note-chapter">
@@ -689,43 +520,26 @@ end</code></pre>
               </p>
             </section>
           </article>
-        </div>
-      </section>
-
-      <section id="contact" class="section contact-section" data-section="contact">
-        <div data-reveal data-reveal-side="left">
-          <p class="eyebrow">Contact</p>
-          <p class="section-note">Open to conversations about web interfaces, creative tools, and long-form learning.</p>
-          <h2>保持联系</h2>
-          <p>如果你想联系我，可以通过下面的邮箱发送邮件。</p>
-        </div>
-        <div class="contact-links" data-reveal data-reveal-side="right">
-          <a href="mailto:3484768630@qq.com" data-copy-email data-magnetic>3484768630@qq.com</a>
-          <a
-            href="https://space.bilibili.com/436533503?spm_id_from=333.1007.0.0"
-            target="_blank"
-            rel="noreferrer"
-            data-magnetic
-          >
-            Bilibili
-          </a>
-          <a
-            href="https://github.com/TianleYEYE"
-            target="_blank"
-            rel="noreferrer"
-            data-magnetic
-          >
-            GitHub Profile
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span id="year"></span>
-      <span>Tian Le. Built with care.</span>
-    </footer>
-
-    <script src="script.js?v=20260603notesfix"></script>
-  </body>
+    </section>
+    <section id="about" class="block bio">
+      <img src="assets/preview/avatar.webp" loading="lazy" alt="Tian Le 的头像" width="160" height="160">
+      <div>
+        <h2>关于我<small>About</small></h2>
+        <p>你好，我是 Tian Le。我喜欢把游戏开发中的视觉实验带进网页，也会用 PIX 拆解一帧画面，研究光照、材质和着色器如何影响最终效果。</p>
+        <p>这个个人网站托管在 GitHub Pages，记录我的交互原型、VR 验证和 AI 辅助开发实践。</p>
+      </div>
+    </section>
+    <section id="contact" class="block">
+      <h2>保持联系<small>Contact</small></h2>
+      <div class="contacts">
+        <a href="mailto:3484768630@qq.com">3484768630@qq.com</a>
+        <button id="copy" aria-label="复制邮箱"><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <span role="status"></span>
+        <a href="https://space.bilibili.com/436533503" target="_blank" rel="noreferrer">Bilibili <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a href="https://github.com/TianleYEYE" target="_blank" rel="noreferrer">GitHub <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year">2026</span> Tian Le</span><a href="#home">回到顶部 <svg class="icon up" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+</body>
 </html>
